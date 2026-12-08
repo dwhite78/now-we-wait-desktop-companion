@@ -33,7 +33,7 @@ Choose **20% · Leaderboard push** to highlight the highest modeled enemy that m
 
 Game anomaly popups include estimated extra XP and credits per win and over the remaining ticks. The totals assume one win per tick and are before tax. This comparison excludes indirect effects such as reduced combat stats.
 
-Both features only read player and reward data using the existing signed-in game session and display estimates. They do not select enemies, start fights, or change the account. The combat simulation and anomaly calculations are adapted from [Combat Advisor v1.0.4](https://greasyfork.org/en/scripts/609554-now-we-wait-combat-advisor/code) with the author's permission.
+Both features only read player and reward data using the existing signed-in game session and display estimates. They do not select enemies, start fights, or change the account. The combat simulation and anomaly calculations are adapted from [Combat Advisor v1.0.4](https://greasyfork.org/en/scripts/609554-now-we-wait-combat-advisor/code). (If the author requests for me to take this extension down, I will be happy to do so)
 
 ### Upgrade advice
 
