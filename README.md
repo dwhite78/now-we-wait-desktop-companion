@@ -2,9 +2,9 @@
 
 Beta Chrome extension for viewing Industry status, planning production, and comparing combat setups in Now We Wait.
 
-## Install Beta 2
+## Install Beta 3
 
-1. Download `now-we-wait-desktop-companion-beta-2.zip` from [Beta 2](https://github.com/dwhite78/now-we-wait-desktop-companion/releases/tag/v0.5.15-beta.2) and extract it.
+1. Download `now-we-wait-desktop-companion-beta-3.zip` from [Beta 3](https://github.com/dwhite78/now-we-wait-desktop-companion/releases/tag/v0.5.17-beta.3) and extract it.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
 3. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
 4. Sign in to Now We Wait with your own account. Refresh the game tab if it was already open. Pin the Companion and click its toolbar icon to open the side panel.
@@ -55,8 +55,18 @@ The planner uses the bundled [recipe catalog](industry-production-chains.json) f
 
 **Settings → Combat Analysis** hides the battle panel, upgrade advice, and extended anomaly details and stops their data reads. **Settings → Production Planner** hides the planner and stops its snapshot requests. Both switches are on by default and are independent of the existing Industry panel and batch-ready alerts.
 
+## Chat History
+
+Select **Open Chat History** in the Companion side panel to open the full-page archive. Search saved message text or player names, then filter by channel and date. **Dev comments** shows saved messages authored by Elnaeth across the channels you log. **Clear this channel** removes that channel's saved messages after confirmation.
+
+General and Crosstrade logging use the messages already buffered in a signed-in game tab. The Companion checks the game’s existing buffers when the history opens and about once a minute while Chrome is open. Gaps are possible if the game tab is closed or the buffer rolls over between checks.
+
+Alliance logging is off by default. Turn it on in the history page to save messages sent after consent for the verified account and Alliance. Turning it off stops new capture. Use **Clear this channel** to delete previously saved messages. History is stored on this device, scoped to the last verified game account and current Alliance, and retained for up to 30 days subject to the archive size limit.
+
 ## Privacy
 
 The Companion uses your signed-in Now We Wait session to read combat stats, reward rates, factory status, inventory, and the displayed Production contract. Combat Analysis uses the session token and game device ID only to authenticate requests to the official game backend. The extension does not retain those credentials. Factory and inventory snapshots are held in Chrome session storage, and preferences are saved locally. There is no analytics or third-party reporting.
+
+Chat History keeps saved messages on this device and does not send them to the Companion developer or any third party. Alliance capture requires a separate opt-in.
 
 When reporting a beta issue, omit account credentials, tokens, and private screenshots or logs.
