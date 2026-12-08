@@ -1,4 +1,4 @@
-importScripts('production.js');
+importScripts('production.js', 'chat-archive.js');
 
 const gameOrigin = 'https://now-we-wait.nl';
 const gameMatch = gameOrigin + '/*';
@@ -103,7 +103,10 @@ chrome.runtime.onStartup.addListener(() => {
   void checkBackground().catch(console.error);
 });
 chrome.alarms.onAlarm.addListener(alarm => {
-  if (alarm.name === alarmName) void checkBackground().catch(console.error);
+  if (alarm.name !== alarmName) return;
+  void checkBackground().catch(console.error);
+  void refreshChatArchive().catch(() => {});
+
 });
 
 async function reveal(tabId, building) {

@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Kanit;
+  src: url("fonts/Kanit-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Kanit, system-ui, sans-serif;
+  color: #e8f0f3;
+  background: #101619;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+main {
+  inline-size: min(100% - 2rem, 75rem);
+  margin: 2rem auto;
+}
+
+header, .archive-controls, .alliance-setting label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+header span, .retention, .archive-controls p, .alliance-setting p { color: #b4c4cc; }
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+  gap: .75rem;
+  margin-block: 1rem;
+}
+
+.filters label { display: grid; gap: .25rem; }
+
+input, select, button { font: inherit; }
+input[type="search"], select, button {
+  min-block-size: 2.65rem;
+  color: inherit;
+  border: 1px solid #58717b;
+  border-radius: .4rem;
+  padding: .4rem .75rem;
+  background: #19252b;
+}
+
+input[type="checkbox"] {
+  accent-color: #44dab1;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+button:not(:disabled) { cursor: pointer; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 2px solid #71f5d1; outline-offset: 3px; }
+
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-block-end: 1rem;
+}
+
+.channels button[aria-pressed="true"] {
+  background: #173f39;
+  border-color: #71f5d1;
+  color: #e8fff8;
+}
+
+.alliance-setting, .table-wrapper {
+  border: 1px solid #4c616a;
+  border-radius: .5rem;
+  background: #172126;
+}
+
+.alliance-setting { padding: .65rem 1rem; }
+.alliance-setting p, .archive-controls p { margin: 0; }
+.archive-controls { margin-block: 1rem; }
+
+.table-wrapper { overflow: auto; }
+table { inline-size: 100%; border-collapse: collapse; }
+th, td { padding: .65rem .85rem; text-align: start; vertical-align: top; }
+thead { background: #213037; }
+th, tr:not(:last-child) td { border-block-end: 1px solid #384c54; }
+td:first-child, td:nth-child(2) { white-space: nowrap; }
+td:last-child { overflow-wrap: anywhere; white-space: pre-wrap; inline-size: 60%; }
+.channel-label { color: #9eeeda; }
+#more { margin-block-start: .75rem; }
+
+@media (max-width: 38rem) {
+  .filters { grid-template-columns: 1fr; }
+}

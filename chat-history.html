@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat History · Now We Wait Desktop Companion</title>
+  <link rel="stylesheet" href="chat-history.css">
+  <script src="chat-history.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Chat History</h1>
+      <span>Stored on this device</span>
+    </header>
+
+    <div class="filters">
+      <label>Search <input id="search" type="search" placeholder="Search messages or players"></label>
+      <label>Date range
+        <select id="date-range">
+          <option value="1">Last 24 hours</option>
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="channels" role="group" aria-label="Filter chat history">
+      <button type="button" data-channel="all" aria-pressed="true">All channels</button>
+      <button type="button" data-channel="general" aria-pressed="false">General</button>
+      <button type="button" data-channel="alliance" aria-pressed="false">Alliance</button>
+      <button type="button" data-channel="crosstrade" aria-pressed="false">Crosstrade</button>
+      <button type="button" data-channel="dev" aria-pressed="false">Dev comments</button>
+    </div>
+
+    <section class="alliance-setting" aria-label="Alliance logging">
+      <label>
+        <strong>Alliance logging</strong>
+        <input id="alliance-enabled" type="checkbox" role="switch" aria-describedby="alliance-note" disabled>
+      </label>
+      <p id="alliance-note">Enable to save new Alliance messages on this device.</p>
+    </section>
+
+    <div class="archive-controls">
+      <p id="capture-status" role="status"></p>
+      <button id="clear-channel" type="button" disabled>Clear this channel</button>
+    </div>
+
+    <p id="empty" hidden></p>
+    <div id="history" class="table-wrapper" role="region" aria-label="Saved messages" tabindex="0" hidden>
+      <table>
+        <thead><tr><th scope="col">Time</th><th scope="col">Channel</th><th scope="col">Player</th><th scope="col">Message</th></tr></thead>
+        <tbody id="messages"></tbody>
+      </table>
+    </div>
+    <button id="more" type="button" hidden>Show more</button>
+    <p class="retention">Keeps up to 30 days of history, subject to the local archive limit.</p>
+  </main>
+</body>
+</html>
