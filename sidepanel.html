@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Now We Wait Desktop Companion</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <script src="planner.js" defer></script>
+  <script src="sidepanel.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 id="industry-title">Industry</h1>
+    <span id="refresh-countdown" role="timer">Checking…</span>
+  </header>
+
+  <details class="settings">
+    <summary>Settings</summary>
+    <label class="setting">
+      <span>Batch ready alerts</span>
+      <input id="alerts" class="switch" type="checkbox" role="switch" disabled>
+    </label>
+
+    <label class="setting">
+      <span>Combat Analysis</span>
+      <input id="combat-analysis-enabled" class="switch" type="checkbox" role="switch" disabled>
+    </label>
+    <label class="setting">
+      <span>Production Planner</span>
+      <input id="production-planner-enabled" class="switch" type="checkbox" role="switch" disabled>
+    </label>
+
+    <label class="setting sort-setting">
+      <span>Sort within groups</span>
+      <select id="factory-sort">
+        <option value="ready">Batch Ready</option>
+        <option value="type">Machine Type</option>
+        <option value="idle">Idle</option>
+        <option value="running">Running</option>
+      </select>
+    </label>
+
+  </details>
+
+  <details id="planner" class="settings" hidden>
+    <summary>Production Planner</summary>
+    <div class="planner-body">
+      <label>Commodity <select id="planner-item"></select></label>
+      <label>Output target <input id="planner-quantity" type="number" inputmode="decimal" min="0.000001" step="any" value="1"></label>
+      <button id="planner-contract" type="button" disabled>Use Production contract target</button>
+      <p id="planner-status" role="status"></p>
+      <div id="planner-results"></div>
+    </div>
+  </details>
+
+  <section aria-labelledby="industry-title">
+    <h2 id="ready-status" aria-live="polite">Checking this tab…</h2>
+    <div id="factories" hidden></div>
+  </section>
+
+  <p id="last-checked"></p>
+  <p id="feedback" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,2480 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-07",
+  "environment": "live",
+  "origin": "https://now-we-wait.nl",
+  "sources": {
+    "chainCatalog": "/industry/chains",
+    "mining": "/industry/mine",
+    "storage": "/industry/storage",
+    "factoryHelp": "/faq#jobs",
+    "standingOrderHelp": "/faq#standing-orders",
+    "research": "/industry/research"
+  },
+  "automation": {
+    "mining": "In Mining, assign a drone to the home seam or an active belt that contains the ore. Drones work while you are away. Check the belt mix and ore-hold headroom.",
+    "factory": "At each stage, open the indicated factory page. Choose Repeat… on an idle machine or Change order on an existing standing order. Choose the named recipe, enable Stop when I have enough, and set Stop at for the displayed commodity. Confirm the standing order in the game.",
+    "dependencies": "Set up feeders before the downstream order. Each factory runs one recipe at a time. For two required recipes on the same machine type, use separate machines for unattended parallel production or pre-stock one ingredient. Keep enough stock to feed at least one downstream run and increase the buffer for competing or slower stages.",
+    "caps": "Stop at is a stock threshold checked before starting a batch, including incoming output from running jobs. A refinery tracks the indicated output even when another co-product is the ingredient you want. Check that output and all liquid allotments before raising a cap.",
+    "waiting": "Standing orders pause between batches. If an order waits, inspect the missing input, tracked stock threshold, tank headroom, and liquid allotments. Tank space reserved by running jobs counts against capacity. Start a job is the one-off option for a batch you want immediately.",
+    "runs": "Quantities are per recipe run. Round up wanted output divided by output per run when planning batches. For a multistage plan, apply available stock and round each stage independently. Use the live preview for actual yields, recipe bonuses, timers, and capacity."
+  },
+  "machines": {
+    "refinery": {
+      "name": "Refinery",
+      "pageName": "Refineries",
+      "path": "/industry/factories/refinery"
+    },
+    "foundry": {
+      "name": "Foundry",
+      "pageName": "Foundries",
+      "path": "/industry/factories/foundry"
+    },
+    "workshop": {
+      "name": "Workshop",
+      "pageName": "Workshops",
+      "path": "/industry/factories/workshop"
+    },
+    "fab": {
+      "name": "Manufacturing plant",
+      "pageName": "Manufacturing plants",
+      "path": "/industry/factories/fab"
+    }
+  },
+  "items": {
+    "he_shell": {
+      "name": "High Explosive Shell",
+      "kind": "ammunition",
+      "tier": 1,
+      "chainPath": "/industry/chains/he_shell",
+      "producerRecipeIds": [
+        "he_shell"
+      ],
+      "uses": [
+        "Fired by your cannon"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble High Explosive Shell. Each run uses 100 Shell Casing + 100 Propellant Charge + 40 Explosive Compound and makes 50 High Explosive Shell. Set Stop at to your stock target."
+    },
+    "guided_shell": {
+      "name": "Guided Shell",
+      "kind": "ammunition",
+      "tier": 2,
+      "chainPath": "/industry/chains/guided_shell",
+      "producerRecipeIds": [
+        "guided_shell"
+      ],
+      "uses": [
+        "Fired by your cannon"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Guided Shell. Each run uses 100 Shell Casing + 100 Propellant Charge + 10 PCB and makes 50 Guided Shell. Set Stop at to your stock target."
+    },
+    "titanium_ap_shell": {
+      "name": "Titanium Armor Piercing Shell",
+      "kind": "ammunition",
+      "tier": 3,
+      "chainPath": "/industry/chains/titanium_ap_shell",
+      "producerRecipeIds": [
+        "titanium_ap_shell"
+      ],
+      "uses": [
+        "Fired by your cannon"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Titanium Armor Piercing Shell. Each run uses 100 Titanium Casing + 100 Propellant Charge + 20 Explosive Compound and makes 50 Titanium Armor Piercing Shell. Set Stop at to your stock target."
+    },
+    "du_penetrator_shell": {
+      "name": "Depleted Uranium Piercing Shell",
+      "kind": "ammunition",
+      "tier": 4,
+      "chainPath": "/industry/chains/du_penetrator_shell",
+      "producerRecipeIds": [
+        "du_penetrator_shell"
+      ],
+      "uses": [
+        "Fired by your cannon"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Depleted Uranium Piercing Shell. Each run uses 100 Shell Casing + 100 Propellant Charge + 100 Uranium Penetrator and makes 50 Depleted Uranium Piercing Shell. Set Stop at to your stock target."
+    },
+    "fissile_shell": {
+      "name": "Fissile Shell",
+      "kind": "ammunition",
+      "tier": 4,
+      "chainPath": "/industry/chains/fissile_shell",
+      "producerRecipeIds": [
+        "fissile_shell"
+      ],
+      "uses": [
+        "Fired by your cannon"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Fissile Shell. Each run uses 100 Titanium Casing + 100 Propellant Charge + 20 Fissile Charge and makes 50 Fissile Shell. Set Stop at to your stock target."
+    },
+    "aluminium_bar": {
+      "name": "Aluminium Bar",
+      "kind": "bar",
+      "tier": 1,
+      "chainPath": "/industry/chains/aluminium_bar",
+      "producerRecipeIds": [
+        "aluminium_bar"
+      ],
+      "uses": [
+        "Workshop: Carbon Fuel Cell",
+        "Workshop: Aluminium Panel",
+        "Workshop: Carbon Composite Panel",
+        "Workshop: Aluminium Frame",
+        "Workshop: Ceramic Brick"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Aluminium Bar. Each run uses 0.05 m³ Molten Aluminium and makes 1 Aluminium Bar. Set Stop at to your stock target."
+    },
+    "iron_bar": {
+      "name": "Iron Bar",
+      "kind": "bar",
+      "tier": 1,
+      "chainPath": "/industry/chains/iron_bar",
+      "producerRecipeIds": [
+        "iron_bar"
+      ],
+      "uses": [
+        "Workshop: Iron Frame",
+        "Workshop: Gear Set"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Iron Bar. Each run uses 0.05 m³ Molten Iron and makes 1 Iron Bar. Set Stop at to your stock target."
+    },
+    "steel_bar": {
+      "name": "Steel Bar",
+      "kind": "bar",
+      "tier": 1,
+      "chainPath": "/industry/chains/steel_bar",
+      "producerRecipeIds": [
+        "steel_bar"
+      ],
+      "uses": [
+        "Workshop: Shell Casing",
+        "Workshop: Steel Frame",
+        "Workshop: Screw Crate",
+        "Workshop: Gear Set",
+        "Workshop: Steel Girder",
+        "Workshop: Copper Coil",
+        "Workshop: Titanium Turbine Blade"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Steel Bar. Each run uses 0.0425 m³ Molten Iron + 0.0075 m³ Carbon Slurry and makes 1 Steel Bar. Set Stop at to your stock target."
+    },
+    "bronze_bar": {
+      "name": "Bronze Bar",
+      "kind": "bar",
+      "tier": 2,
+      "chainPath": "/industry/chains/bronze_bar",
+      "producerRecipeIds": [
+        "bronze_bar"
+      ],
+      "uses": [
+        "Workshop: Bronze Frame",
+        "Workshop: Bronze Gear Set"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Bronze Bar. Each run uses 0.044 m³ Molten Copper + 0.006 m³ Molten Tin and makes 1 Bronze Bar. Set Stop at to your stock target."
+    },
+    "copper_bar": {
+      "name": "Copper Bar",
+      "kind": "bar",
+      "tier": 2,
+      "chainPath": "/industry/chains/copper_bar",
+      "producerRecipeIds": [
+        "copper_bar"
+      ],
+      "uses": [
+        "Workshop: Electrical Wire"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Copper Bar. Each run uses 0.05 m³ Molten Copper and makes 1 Copper Bar. Set Stop at to your stock target."
+    },
+    "silicon_ingot": {
+      "name": "Silicon Ingot",
+      "kind": "bar",
+      "tier": 2,
+      "chainPath": "/industry/chains/silicon_ingot",
+      "producerRecipeIds": [
+        "silicon_ingot"
+      ],
+      "uses": [
+        "Workshop: Glass Pane",
+        "Workshop: Ceramic Brick",
+        "Manufacturing plant: PCB"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Silicon Ingot. Each run uses 0.05 m³ Molten Silicon and makes 1 Silicon Ingot. Set Stop at to your stock target."
+    },
+    "tin_bar": {
+      "name": "Tin Bar",
+      "kind": "bar",
+      "tier": 2,
+      "chainPath": "/industry/chains/tin_bar",
+      "producerRecipeIds": [
+        "tin_bar"
+      ],
+      "uses": [
+        "Manufacturing plant: PCB"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Tin Bar. Each run uses 0.05 m³ Molten Tin and makes 1 Tin Bar. Set Stop at to your stock target."
+    },
+    "silver_bar": {
+      "name": "Silver Bar",
+      "kind": "bar",
+      "tier": 3,
+      "chainPath": "/industry/chains/silver_bar",
+      "producerRecipeIds": [
+        "silver_bar"
+      ],
+      "uses": [
+        "Manufacturing plant: Basic CPU",
+        "Manufacturing plant: Silvered Mirror",
+        "Manufacturing plant: Silver Conductor Cable",
+        "Manufacturing plant: Advanced CPU",
+        "Manufacturing plant: Gold Contact Array"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Silver Bar. Each run uses 0.05 m³ Molten Silver and makes 1 Silver Bar. Set Stop at to your stock target."
+    },
+    "titanium_bar": {
+      "name": "Titanium Bar",
+      "kind": "bar",
+      "tier": 3,
+      "chainPath": "/industry/chains/titanium_bar",
+      "producerRecipeIds": [
+        "titanium_bar"
+      ],
+      "uses": [
+        "Workshop: Titanium Casing",
+        "Workshop: Titanium Frame",
+        "Workshop: Titanium Plate",
+        "Workshop: Titanium Turbine Blade",
+        "Workshop: Uranium Fuel Rod"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Titanium Bar. Each run uses 0.05 m³ Molten Titanium and makes 1 Titanium Bar. Set Stop at to your stock target."
+    },
+    "gold_bar": {
+      "name": "Gold Bar",
+      "kind": "bar",
+      "tier": 4,
+      "chainPath": "/industry/chains/gold_bar",
+      "producerRecipeIds": [
+        "gold_bar"
+      ],
+      "uses": [
+        "Manufacturing plant: Advanced CPU",
+        "Manufacturing plant: Gold Contact Array",
+        "Manufacturing plant: Gold-Plated Hull Panel"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Gold Bar. Each run uses 0.05 m³ Molten Gold and makes 1 Gold Bar. Set Stop at to your stock target."
+    },
+    "uranium_bar": {
+      "name": "Uranium Bar",
+      "kind": "bar",
+      "tier": 4,
+      "chainPath": "/industry/chains/uranium_bar",
+      "producerRecipeIds": [
+        "uranium_bar"
+      ],
+      "uses": [
+        "Workshop: Uranium Penetrator",
+        "Workshop: Uranium Fuel Rod",
+        "Workshop: Reactor Shielding Block",
+        "Manufacturing plant: Fissile Charge"
+      ],
+      "tip": "In Foundries, use Repeat… → Cast Uranium Bar. Each run uses 0.05 m³ Molten Uranium and makes 1 Uranium Bar. Set Stop at to your stock target."
+    },
+    "explosive_compound": {
+      "name": "Explosive Compound",
+      "kind": "component",
+      "tier": 1,
+      "chainPath": "/industry/chains/explosive_compound",
+      "producerRecipeIds": [
+        "explosive_compound"
+      ],
+      "uses": [
+        "Manufacturing plant: High Explosive Shell",
+        "Manufacturing plant: Titanium Armor Piercing Shell",
+        "Manufacturing plant: Fissile Charge"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Mix Explosive Compound. Each run uses 0.08 m³ Carbon Slurry + 0.02 m³ Molten Aluminium and makes 10 Explosive Compound. Set Stop at to your stock target."
+    },
+    "propellant_charge": {
+      "name": "Propellant Charge",
+      "kind": "component",
+      "tier": 1,
+      "chainPath": "/industry/chains/propellant_charge",
+      "producerRecipeIds": [
+        "propellant_charge"
+      ],
+      "uses": [
+        "Manufacturing plant: High Explosive Shell",
+        "Manufacturing plant: Guided Shell",
+        "Manufacturing plant: Titanium Armor Piercing Shell",
+        "Manufacturing plant: Depleted Uranium Piercing Shell",
+        "Manufacturing plant: Fissile Shell"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Mix Propellant Charge. Each run uses 0.05 m³ Carbon Slurry + 0.01 m³ Molten Aluminium and makes 25 Propellant Charge. Set Stop at to your stock target."
+    },
+    "shell_casing": {
+      "name": "Shell Casing",
+      "kind": "component",
+      "tier": 1,
+      "chainPath": "/industry/chains/shell_casing",
+      "producerRecipeIds": [
+        "shell_casing"
+      ],
+      "uses": [
+        "Manufacturing plant: High Explosive Shell",
+        "Manufacturing plant: Guided Shell",
+        "Manufacturing plant: Depleted Uranium Piercing Shell"
+      ],
+      "tip": "In Workshops, use Repeat… → Press Shell Casing. Each run uses 1 Steel Bar and makes 25 Shell Casing. Set Stop at to your stock target."
+    },
+    "electrical_wire": {
+      "name": "Electrical Wire",
+      "kind": "component",
+      "tier": 2,
+      "chainPath": "/industry/chains/electrical_wire",
+      "producerRecipeIds": [
+        "electrical_wire"
+      ],
+      "uses": [
+        "Workshop: Copper Coil",
+        "Manufacturing plant: PCB",
+        "Manufacturing plant: Silver Conductor Cable"
+      ],
+      "tip": "In Workshops, use Repeat… → Draw Electrical Wire. Each run uses 1 Copper Bar and makes 10 Electrical Wire. Set Stop at to your stock target."
+    },
+    "pcb": {
+      "name": "PCB",
+      "kind": "component",
+      "tier": 2,
+      "chainPath": "/industry/chains/pcb",
+      "producerRecipeIds": [
+        "pcb"
+      ],
+      "uses": [
+        "Manufacturing plant: Guided Shell",
+        "Manufacturing plant: Basic CPU",
+        "Manufacturing plant: Advanced CPU",
+        "Manufacturing plant: Gold Contact Array"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Print PCB. Each run uses 1 Silicon Ingot + 1 Tin Bar + 4 Electrical Wire and makes 4 PCB. Set Stop at to your stock target."
+    },
+    "titanium_casing": {
+      "name": "Titanium Casing",
+      "kind": "component",
+      "tier": 3,
+      "chainPath": "/industry/chains/titanium_casing",
+      "producerRecipeIds": [
+        "titanium_casing"
+      ],
+      "uses": [
+        "Manufacturing plant: Titanium Armor Piercing Shell",
+        "Manufacturing plant: Fissile Shell"
+      ],
+      "tip": "In Workshops, use Repeat… → Press Titanium Casing. Each run uses 1 Titanium Bar and makes 25 Titanium Casing. Set Stop at to your stock target."
+    },
+    "fissile_charge": {
+      "name": "Fissile Charge",
+      "kind": "component",
+      "tier": 4,
+      "chainPath": "/industry/chains/fissile_charge",
+      "producerRecipeIds": [
+        "fissile_charge"
+      ],
+      "uses": [
+        "Manufacturing plant: Fissile Shell"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Mix Fissile Charge. Each run uses 1 Uranium Bar + 10 Explosive Compound and makes 10 Fissile Charge. Set Stop at to your stock target."
+    },
+    "uranium_penetrator": {
+      "name": "Uranium Penetrator",
+      "kind": "component",
+      "tier": 4,
+      "chainPath": "/industry/chains/uranium_penetrator",
+      "producerRecipeIds": [
+        "uranium_penetrator"
+      ],
+      "uses": [
+        "Manufacturing plant: Depleted Uranium Piercing Shell"
+      ],
+      "tip": "In Workshops, use Repeat… → Machine Uranium Penetrator. Each run uses 1 Uranium Bar and makes 50 Uranium Penetrator. Set Stop at to your stock target."
+    },
+    "bauxite": {
+      "name": "Bauxite",
+      "kind": "ore",
+      "tier": 1,
+      "chainPath": "/industry/chains/bauxite",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Aluminium, Carbon Slurry"
+      ],
+      "mining": {
+        "homeSeam": "Bauxite Seam",
+        "asteroidBelts": [
+          "Scattered Belt",
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to Bauxite Seam. Also found in: Scattered Belt, Dense Belt, Rich Belt."
+    },
+    "cindrite": {
+      "name": "Cindrite",
+      "kind": "ore",
+      "tier": 1,
+      "chainPath": "/industry/chains/cindrite",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Carbon Slurry, Molten Aluminium"
+      ],
+      "mining": {
+        "homeSeam": "Coal Seam",
+        "asteroidBelts": [
+          "Scattered Belt",
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to Coal Seam. Also found in: Scattered Belt, Dense Belt, Rich Belt."
+    },
+    "ferrolite": {
+      "name": "Ferrolite",
+      "kind": "ore",
+      "tier": 1,
+      "chainPath": "/industry/chains/ferrolite",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Iron, Carbon Slurry"
+      ],
+      "mining": {
+        "homeSeam": "Iron Seam",
+        "asteroidBelts": [
+          "Scattered Belt",
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to Iron Seam. Also found in: Scattered Belt, Dense Belt, Rich Belt."
+    },
+    "cassitar": {
+      "name": "Cassitar",
+      "kind": "ore",
+      "tier": 2,
+      "chainPath": "/industry/chains/cassitar",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Tin, Molten Aluminium"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Scattered Belt",
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Scattered Belt, Dense Belt, Rich Belt."
+    },
+    "chalcor": {
+      "name": "Chalcor",
+      "kind": "ore",
+      "tier": 2,
+      "chainPath": "/industry/chains/chalcor",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Copper, Molten Iron"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Scattered Belt",
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Scattered Belt, Dense Belt, Rich Belt."
+    },
+    "silexite": {
+      "name": "Silexite",
+      "kind": "ore",
+      "tier": 2,
+      "chainPath": "/industry/chains/silexite",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Silicon, Molten Tin"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Scattered Belt",
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Scattered Belt, Dense Belt, Rich Belt."
+    },
+    "argentar": {
+      "name": "Argentar",
+      "kind": "ore",
+      "tier": 3,
+      "chainPath": "/industry/chains/argentar",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Silver, Molten Copper, Molten Tin"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Dense Belt, Rich Belt."
+    },
+    "ilmenar": {
+      "name": "Ilmenar",
+      "kind": "ore",
+      "tier": 3,
+      "chainPath": "/industry/chains/ilmenar",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Titanium, Molten Iron, Molten Silicon"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Dense Belt",
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Dense Belt, Rich Belt."
+    },
+    "aurite": {
+      "name": "Aurite",
+      "kind": "ore",
+      "tier": 4,
+      "chainPath": "/industry/chains/aurite",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Gold, Molten Silver, Molten Copper"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Rich Belt."
+    },
+    "uranar": {
+      "name": "Uranar",
+      "kind": "ore",
+      "tier": 4,
+      "chainPath": "/industry/chains/uranar",
+      "producerRecipeIds": [],
+      "uses": [
+        "Refinery: Molten Uranium, Molten Titanium, Molten Silicon"
+      ],
+      "mining": {
+        "homeSeam": null,
+        "asteroidBelts": [
+          "Rich Belt"
+        ]
+      },
+      "tip": "Assign a mining drone to an active belt containing this ore. Sources: Rich Belt."
+    },
+    "aluminium_frame": {
+      "name": "Aluminium Frame",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/aluminium_frame",
+      "producerRecipeIds": [
+        "aluminium_frame"
+      ],
+      "uses": [
+        "Alliance logistics buildings, tier 1 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 1 prices: Ore Silo, Tank Farm, Relay Station, Dispatch Center"
+      ],
+      "tip": "In Workshops, use Repeat… → Weld Aluminium Frame. Each run uses 4 Aluminium Bar and makes 1 Aluminium Frame. Set Stop at to your stock target."
+    },
+    "aluminium_panel": {
+      "name": "Aluminium Panel",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/aluminium_panel",
+      "producerRecipeIds": [
+        "aluminium_panel"
+      ],
+      "uses": [
+        "Manufacturing plant: Gold-Plated Hull Panel",
+        "Alliance finds buildings, tier 1 prices: Neutron Collider, Reclamation Bay, Observatory, Deep Survey Station"
+      ],
+      "tip": "In Workshops, use Repeat… → Press Aluminium Panel. Each run uses 4 Aluminium Bar and makes 1 Aluminium Panel. Set Stop at to your stock target."
+    },
+    "carbon_composite_panel": {
+      "name": "Carbon Composite Panel",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/carbon_composite_panel",
+      "producerRecipeIds": [
+        "carbon_composite_panel"
+      ],
+      "uses": [
+        "Alliance finds buildings, tier 1 prices: Neutron Collider, Reclamation Bay, Observatory, Deep Survey Station"
+      ],
+      "tip": "In Workshops, use Repeat… → Laminate Carbon Composite Panel. Each run uses 0.2 m³ Carbon Slurry + 2 Aluminium Bar and makes 1 Carbon Composite Panel. Set Stop at to your stock target."
+    },
+    "carbon_fuel_cell": {
+      "name": "Carbon Fuel Cell",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/carbon_fuel_cell",
+      "producerRecipeIds": [
+        "carbon_fuel_cell"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 1 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 1 prices: Yield Refinery",
+        "Burnt as fuel for actions"
+      ],
+      "tip": "In Workshops, use Repeat… → Assemble Carbon Fuel Cell. Each run uses 0.1 m³ Carbon Slurry + 1 Aluminium Bar and makes 1 Carbon Fuel Cell. Set Stop at to your stock target."
+    },
+    "gear_set": {
+      "name": "Gear Set",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/gear_set",
+      "producerRecipeIds": [
+        "gear_set"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 1 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 1 prices: Yield Refinery",
+        "Alliance logistics buildings, tier 1 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 1 prices: Ore Silo, Tank Farm, Relay Station, Dispatch Center"
+      ],
+      "tip": "In Workshops, use Repeat… → Machine Gear Set. Each run uses 3 Steel Bar + 1 Iron Bar and makes 1 Gear Set. Set Stop at to your stock target."
+    },
+    "iron_frame": {
+      "name": "Iron Frame",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/iron_frame",
+      "producerRecipeIds": [
+        "iron_frame"
+      ],
+      "uses": [
+        "Alliance defence buildings, tier 1 prices: Plating Works, Medical Bay, Flight School",
+        "Alliance industry buildings, tier 1 prices: Factory Hall, Assembly Line"
+      ],
+      "tip": "In Workshops, use Repeat… → Weld Iron Frame. Each run uses 4 Iron Bar and makes 1 Iron Frame. Set Stop at to your stock target."
+    },
+    "screw_crate": {
+      "name": "Screw Crate",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/screw_crate",
+      "producerRecipeIds": [
+        "screw_crate"
+      ],
+      "uses": [
+        "Alliance offence buildings, tier 1 prices: Armory, Firing Range, Drill Hall, Targeting Lab, Ballistics Range"
+      ],
+      "tip": "In Workshops, use Repeat… → Press Screw Crate. Each run uses 2 Steel Bar and makes 1 Screw Crate. Set Stop at to your stock target."
+    },
+    "steel_frame": {
+      "name": "Steel Frame",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/steel_frame",
+      "producerRecipeIds": [
+        "steel_frame"
+      ],
+      "uses": [
+        "Alliance offence buildings, tier 1 prices: Armory, Firing Range, Drill Hall, Targeting Lab, Ballistics Range",
+        "Mining drones, the later ones",
+        "Another refinery, once you have a few",
+        "Another foundry, once you have a few",
+        "Another workshop, once you have a few",
+        "Another manufacturing plant, once you have a few"
+      ],
+      "tip": "In Workshops, use Repeat… → Weld Steel Frame. Each run uses 4 Steel Bar and makes 1 Steel Frame. Set Stop at to your stock target."
+    },
+    "steel_girder": {
+      "name": "Steel Girder",
+      "kind": "product",
+      "tier": 1,
+      "chainPath": "/industry/chains/steel_girder",
+      "producerRecipeIds": [
+        "steel_girder"
+      ],
+      "uses": [
+        "Alliance defence buildings, tier 1 prices: Plating Works, Medical Bay, Flight School",
+        "Alliance industry buildings, tier 1 prices: Factory Hall, Assembly Line"
+      ],
+      "tip": "In Workshops, use Repeat… → Weld Steel Girder. Each run uses 6 Steel Bar and makes 1 Steel Girder. Set Stop at to your stock target."
+    },
+    "bronze_frame": {
+      "name": "Bronze Frame",
+      "kind": "product",
+      "tier": 2,
+      "chainPath": "/industry/chains/bronze_frame",
+      "producerRecipeIds": [
+        "bronze_frame"
+      ],
+      "uses": [
+        "Alliance offence buildings, tier 2 prices: Armory, Firing Range, Drill Hall, Targeting Lab, Ballistics Range"
+      ],
+      "tip": "In Workshops, use Repeat… → Weld Bronze Frame. Each run uses 4 Bronze Bar and makes 1 Bronze Frame. Set Stop at to your stock target."
+    },
+    "bronze_gear_set": {
+      "name": "Bronze Gear Set",
+      "kind": "product",
+      "tier": 2,
+      "chainPath": "/industry/chains/bronze_gear_set",
+      "producerRecipeIds": [
+        "bronze_gear_set"
+      ],
+      "uses": [
+        "Alliance logistics buildings, tier 2 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 2 prices: Ore Silo, Tank Farm, Relay Station, Dispatch Center"
+      ],
+      "tip": "In Workshops, use Repeat… → Machine Bronze Gear Set. Each run uses 3 Bronze Bar and makes 1 Bronze Gear Set. Set Stop at to your stock target."
+    },
+    "ceramic_brick": {
+      "name": "Ceramic Brick",
+      "kind": "product",
+      "tier": 2,
+      "chainPath": "/industry/chains/ceramic_brick",
+      "producerRecipeIds": [
+        "ceramic_brick"
+      ],
+      "uses": [
+        "Alliance defence buildings, tier 2 prices: Plating Works, Medical Bay, Flight School",
+        "Alliance industry buildings, tier 2 prices: Factory Hall, Assembly Line"
+      ],
+      "tip": "In Workshops, use Repeat… → Fire Ceramic Brick. Each run uses 2 Silicon Ingot + 1 Aluminium Bar and makes 4 Ceramic Brick. Set Stop at to your stock target."
+    },
+    "copper_coil": {
+      "name": "Copper Coil",
+      "kind": "product",
+      "tier": 2,
+      "chainPath": "/industry/chains/copper_coil",
+      "producerRecipeIds": [
+        "copper_coil"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 2 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 2 prices: Yield Refinery"
+      ],
+      "tip": "In Workshops, use Repeat… → Wind Copper Coil. Each run uses 30 Electrical Wire + 1 Steel Bar and makes 1 Copper Coil. Set Stop at to your stock target."
+    },
+    "glass_pane": {
+      "name": "Glass Pane",
+      "kind": "product",
+      "tier": 2,
+      "chainPath": "/industry/chains/glass_pane",
+      "producerRecipeIds": [
+        "glass_pane"
+      ],
+      "uses": [
+        "Manufacturing plant: Silvered Mirror",
+        "Alliance finds buildings, tier 2 prices: Neutron Collider, Reclamation Bay, Observatory, Deep Survey Station"
+      ],
+      "tip": "In Workshops, use Repeat… → Fuse Glass Pane. Each run uses 3 Silicon Ingot and makes 1 Glass Pane. Set Stop at to your stock target."
+    },
+    "basic_cpu": {
+      "name": "Basic CPU",
+      "kind": "product",
+      "tier": 3,
+      "chainPath": "/industry/chains/basic_cpu",
+      "producerRecipeIds": [
+        "basic_cpu"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 3 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 3 prices: Yield Refinery",
+        "Alliance logistics buildings, tier 3 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 3 prices: Relay Station, Dispatch Center",
+        "Mining drones, the later ones",
+        "Another refinery, once you have a few",
+        "Another foundry, once you have a few",
+        "Another workshop, once you have a few",
+        "Another manufacturing plant, once you have a few",
+        "Installed in modules for processing power"
+      ],
+      "otherSources": [
+        "Module disassembly"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Basic CPU. Each run uses 2 PCB + 1 Silver Bar and makes 1 Basic CPU. Set Stop at to your stock target. Also available from module disassembly."
+    },
+    "silver_conductor_cable": {
+      "name": "Silver Conductor Cable",
+      "kind": "product",
+      "tier": 3,
+      "chainPath": "/industry/chains/silver_conductor_cable",
+      "producerRecipeIds": [
+        "silver_conductor_cable"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 3 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 3 prices: Yield Refinery"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Braid Silver Conductor Cable. Each run uses 2 Silver Bar + 20 Electrical Wire and makes 1 Silver Conductor Cable. Set Stop at to your stock target."
+    },
+    "silvered_mirror": {
+      "name": "Silvered Mirror",
+      "kind": "product",
+      "tier": 3,
+      "chainPath": "/industry/chains/silvered_mirror",
+      "producerRecipeIds": [
+        "silvered_mirror"
+      ],
+      "uses": [
+        "Alliance finds buildings, tier 3 prices: Neutron Collider, Reclamation Bay, Observatory, Deep Survey Station"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Coat Silvered Mirror. Each run uses 1 Glass Pane + 1 Silver Bar and makes 1 Silvered Mirror. Set Stop at to your stock target."
+    },
+    "titanium_frame": {
+      "name": "Titanium Frame",
+      "kind": "product",
+      "tier": 3,
+      "chainPath": "/industry/chains/titanium_frame",
+      "producerRecipeIds": [
+        "titanium_frame"
+      ],
+      "uses": [
+        "Workshop: Reactor Shielding Block",
+        "Alliance logistics buildings, tier 3 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 3 prices: Relay Station, Dispatch Center",
+        "Mining drones, the later ones",
+        "Another refinery, once you have a few",
+        "Another foundry, once you have a few",
+        "Another workshop, once you have a few",
+        "Another manufacturing plant, once you have a few"
+      ],
+      "tip": "In Workshops, use Repeat… → Weld Titanium Frame. Each run uses 4 Titanium Bar and makes 1 Titanium Frame. Set Stop at to your stock target."
+    },
+    "titanium_plate": {
+      "name": "Titanium Plate",
+      "kind": "product",
+      "tier": 3,
+      "chainPath": "/industry/chains/titanium_plate",
+      "producerRecipeIds": [
+        "titanium_plate"
+      ],
+      "uses": [
+        "Alliance defence buildings, tier 3 prices: Plating Works, Medical Bay, Flight School",
+        "Alliance industry buildings, tier 3 prices: Factory Hall, Assembly Line"
+      ],
+      "tip": "In Workshops, use Repeat… → Press Titanium Plate. Each run uses 3 Titanium Bar and makes 1 Titanium Plate. Set Stop at to your stock target."
+    },
+    "titanium_turbine_blade": {
+      "name": "Titanium Turbine Blade",
+      "kind": "product",
+      "tier": 3,
+      "chainPath": "/industry/chains/titanium_turbine_blade",
+      "producerRecipeIds": [
+        "titanium_turbine_blade"
+      ],
+      "uses": [
+        "Alliance offence buildings, tier 3 prices: Armory, Firing Range, Drill Hall, Targeting Lab, Ballistics Range"
+      ],
+      "tip": "In Workshops, use Repeat… → Forge Titanium Turbine Blade. Each run uses 2 Titanium Bar + 1 Steel Bar and makes 1 Titanium Turbine Blade. Set Stop at to your stock target."
+    },
+    "advanced_cpu": {
+      "name": "Advanced CPU",
+      "kind": "product",
+      "tier": 4,
+      "chainPath": "/industry/chains/advanced_cpu",
+      "producerRecipeIds": [
+        "advanced_cpu"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 4 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 4 prices: Yield Refinery",
+        "Alliance logistics buildings, tier 4 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 4 prices: Relay Station, Dispatch Center",
+        "Mining drones, the later ones",
+        "Another refinery, once you have a few",
+        "Another foundry, once you have a few",
+        "Another workshop, once you have a few",
+        "Another manufacturing plant, once you have a few",
+        "Installed in modules for processing power"
+      ],
+      "otherSources": [
+        "Module disassembly"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Advanced CPU. Each run uses 4 PCB + 1 Gold Bar + 1 Silver Bar and makes 1 Advanced CPU. Set Stop at to your stock target. Also available from module disassembly."
+    },
+    "gold_contact_array": {
+      "name": "Gold Contact Array",
+      "kind": "product",
+      "tier": 4,
+      "chainPath": "/industry/chains/gold_contact_array",
+      "producerRecipeIds": [
+        "gold_contact_array"
+      ],
+      "uses": [
+        "Alliance economy buildings, tier 4 prices: Treasury Hall, Training Academy, Salvage Yard, Simulation Lab, Schematics Core, Contracts Office, Quartermaster, Recycling Center",
+        "Alliance industry buildings, tier 4 prices: Yield Refinery",
+        "Alliance logistics buildings, tier 4 prices: Barracks, Logistics Depot, Fabrication Lab, Calibration Bay",
+        "Alliance industry buildings, tier 4 prices: Relay Station, Dispatch Center"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Gold Contact Array. Each run uses 1 Gold Bar + 4 PCB + 1 Silver Bar and makes 1 Gold Contact Array. Set Stop at to your stock target."
+    },
+    "gold_hull_panel": {
+      "name": "Gold-Plated Hull Panel",
+      "kind": "product",
+      "tier": 4,
+      "chainPath": "/industry/chains/gold_hull_panel",
+      "producerRecipeIds": [
+        "gold_hull_panel"
+      ],
+      "uses": [
+        "Alliance finds buildings, tier 4 prices: Neutron Collider, Reclamation Bay, Observatory, Deep Survey Station"
+      ],
+      "tip": "In Manufacturing plants, use Repeat… → Assemble Gold-Plated Hull Panel. Each run uses 2 Gold Bar + 1 Aluminium Panel and makes 1 Gold-Plated Hull Panel. Set Stop at to your stock target."
+    },
+    "reactor_shielding_block": {
+      "name": "Reactor Shielding Block",
+      "kind": "product",
+      "tier": 4,
+      "chainPath": "/industry/chains/reactor_shielding_block",
+      "producerRecipeIds": [
+        "reactor_shielding_block"
+      ],
+      "uses": [
+        "Alliance defence buildings, tier 4 prices: Plating Works, Medical Bay, Flight School",
+        "Alliance industry buildings, tier 4 prices: Assembly Line"
+      ],
+      "tip": "In Workshops, use Repeat… → Assemble Reactor Shielding Block. Each run uses 2 Uranium Bar + 1 Titanium Frame and makes 1 Reactor Shielding Block. Set Stop at to your stock target."
+    },
+    "uranium_fuel_rod": {
+      "name": "Uranium Fuel Rod",
+      "kind": "product",
+      "tier": 4,
+      "chainPath": "/industry/chains/uranium_fuel_rod",
+      "producerRecipeIds": [
+        "uranium_fuel_rod"
+      ],
+      "uses": [
+        "Alliance offence buildings, tier 4 prices: Armory, Firing Range, Drill Hall, Targeting Lab, Ballistics Range",
+        "Mining drones, the later ones",
+        "Another refinery, once you have a few",
+        "Another foundry, once you have a few",
+        "Another workshop, once you have a few",
+        "Another manufacturing plant, once you have a few",
+        "Burnt as fuel for actions"
+      ],
+      "tip": "In Workshops, use Repeat… → Assemble Uranium Fuel Rod. Each run uses 1 Uranium Bar + 1 Titanium Bar and makes 1 Uranium Fuel Rod. Set Stop at to your stock target."
+    },
+    "carbon_slurry": {
+      "name": "Carbon Slurry",
+      "kind": "refined material",
+      "tier": 1,
+      "chainPath": "/industry/chains/carbon_slurry",
+      "producerRecipeIds": [
+        "refine_cindrite",
+        "refine_ferrolite",
+        "refine_bauxite"
+      ],
+      "uses": [
+        "Foundry: Steel Bar",
+        "Workshop: Carbon Fuel Cell",
+        "Workshop: Carbon Composite Panel",
+        "Manufacturing plant: Propellant Charge",
+        "Manufacturing plant: Explosive Compound"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Cindrite (90% yield), Refine Ferrolite (15% yield; Stop at tracks Molten Iron), Refine Bauxite (10% yield; Stop at tracks Molten Aluminium). Leave room for all liquids the recipe produces."
+    },
+    "molten_aluminium": {
+      "name": "Molten Aluminium",
+      "kind": "refined material",
+      "tier": 1,
+      "chainPath": "/industry/chains/molten_aluminium",
+      "producerRecipeIds": [
+        "refine_bauxite",
+        "refine_cassitar",
+        "refine_cindrite"
+      ],
+      "uses": [
+        "Foundry: Aluminium Bar",
+        "Manufacturing plant: Propellant Charge",
+        "Manufacturing plant: Explosive Compound"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Bauxite (90% yield), Refine Cassitar (30% yield; Stop at tracks Molten Tin), Refine Cindrite (10% yield; Stop at tracks Carbon Slurry). Leave room for all liquids the recipe produces."
+    },
+    "molten_iron": {
+      "name": "Molten Iron",
+      "kind": "refined material",
+      "tier": 1,
+      "chainPath": "/industry/chains/molten_iron",
+      "producerRecipeIds": [
+        "refine_ferrolite",
+        "refine_chalcor",
+        "refine_ilmenar"
+      ],
+      "uses": [
+        "Foundry: Iron Bar",
+        "Foundry: Steel Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Ferrolite (85% yield), Refine Chalcor (30% yield; Stop at tracks Molten Copper), Refine Ilmenar (20% yield; Stop at tracks Molten Titanium). Leave room for all liquids the recipe produces."
+    },
+    "molten_copper": {
+      "name": "Molten Copper",
+      "kind": "refined material",
+      "tier": 2,
+      "chainPath": "/industry/chains/molten_copper",
+      "producerRecipeIds": [
+        "refine_chalcor",
+        "refine_aurite",
+        "refine_argentar"
+      ],
+      "uses": [
+        "Foundry: Copper Bar",
+        "Foundry: Bronze Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Chalcor (70% yield), Refine Aurite (50% yield; Stop at tracks Molten Gold), Refine Argentar (40% yield; Stop at tracks Molten Silver). Leave room for all liquids the recipe produces."
+    },
+    "molten_silicon": {
+      "name": "Molten Silicon",
+      "kind": "refined material",
+      "tier": 2,
+      "chainPath": "/industry/chains/molten_silicon",
+      "producerRecipeIds": [
+        "refine_silexite",
+        "refine_uranar",
+        "refine_ilmenar"
+      ],
+      "uses": [
+        "Foundry: Silicon Ingot"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Silexite (70% yield), Refine Uranar (48% yield; Stop at tracks Molten Uranium), Refine Ilmenar (30% yield; Stop at tracks Molten Titanium). Leave room for all liquids the recipe produces."
+    },
+    "molten_tin": {
+      "name": "Molten Tin",
+      "kind": "refined material",
+      "tier": 2,
+      "chainPath": "/industry/chains/molten_tin",
+      "producerRecipeIds": [
+        "refine_cassitar",
+        "refine_silexite",
+        "refine_argentar"
+      ],
+      "uses": [
+        "Foundry: Tin Bar",
+        "Foundry: Bronze Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Cassitar (70% yield), Refine Silexite (30% yield; Stop at tracks Molten Silicon), Refine Argentar (20% yield; Stop at tracks Molten Silver). Leave room for all liquids the recipe produces."
+    },
+    "molten_silver": {
+      "name": "Molten Silver",
+      "kind": "refined material",
+      "tier": 3,
+      "chainPath": "/industry/chains/molten_silver",
+      "producerRecipeIds": [
+        "refine_argentar",
+        "refine_aurite"
+      ],
+      "uses": [
+        "Foundry: Silver Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Argentar (40% yield), Refine Aurite (26% yield; Stop at tracks Molten Gold). Leave room for all liquids the recipe produces."
+    },
+    "molten_titanium": {
+      "name": "Molten Titanium",
+      "kind": "refined material",
+      "tier": 3,
+      "chainPath": "/industry/chains/molten_titanium",
+      "producerRecipeIds": [
+        "refine_ilmenar",
+        "refine_uranar"
+      ],
+      "uses": [
+        "Foundry: Titanium Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Ilmenar (50% yield), Refine Uranar (28% yield; Stop at tracks Molten Uranium). Leave room for all liquids the recipe produces."
+    },
+    "molten_gold": {
+      "name": "Molten Gold",
+      "kind": "refined material",
+      "tier": 4,
+      "chainPath": "/industry/chains/molten_gold",
+      "producerRecipeIds": [
+        "refine_aurite"
+      ],
+      "uses": [
+        "Foundry: Gold Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Aurite (24% yield). Leave room for all liquids the recipe produces."
+    },
+    "molten_uranium": {
+      "name": "Molten Uranium",
+      "kind": "refined material",
+      "tier": 4,
+      "chainPath": "/industry/chains/molten_uranium",
+      "producerRecipeIds": [
+        "refine_uranar"
+      ],
+      "uses": [
+        "Foundry: Uranium Bar"
+      ],
+      "tip": "In Refineries, use Repeat… with Refine Uranar (24% yield). Leave room for all liquids the recipe produces."
+    }
+  },
+  "recipes": {
+    "advanced_cpu": {
+      "machineId": "fab",
+      "label": "Assemble Advanced CPU",
+      "inputs": [
+        {
+          "itemId": "pcb",
+          "quantity": 4,
+          "unit": "item"
+        },
+        {
+          "itemId": "gold_bar",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "silver_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "advanced_cpu",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "advanced_cpu"
+    },
+    "aluminium_bar": {
+      "machineId": "foundry",
+      "label": "Cast Aluminium Bar",
+      "inputs": [
+        {
+          "itemId": "molten_aluminium",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "aluminium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "aluminium_bar"
+    },
+    "aluminium_frame": {
+      "machineId": "workshop",
+      "label": "Weld Aluminium Frame",
+      "inputs": [
+        {
+          "itemId": "aluminium_bar",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "aluminium_frame",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "aluminium_frame"
+    },
+    "aluminium_panel": {
+      "machineId": "workshop",
+      "label": "Press Aluminium Panel",
+      "inputs": [
+        {
+          "itemId": "aluminium_bar",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "aluminium_panel",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "aluminium_panel"
+    },
+    "basic_cpu": {
+      "machineId": "fab",
+      "label": "Assemble Basic CPU",
+      "inputs": [
+        {
+          "itemId": "pcb",
+          "quantity": 2,
+          "unit": "item"
+        },
+        {
+          "itemId": "silver_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "basic_cpu",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "basic_cpu"
+    },
+    "bronze_bar": {
+      "machineId": "foundry",
+      "label": "Cast Bronze Bar",
+      "inputs": [
+        {
+          "itemId": "molten_copper",
+          "quantity": 0.044,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_tin",
+          "quantity": 0.006,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "bronze_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "bronze_bar"
+    },
+    "bronze_frame": {
+      "machineId": "workshop",
+      "label": "Weld Bronze Frame",
+      "inputs": [
+        {
+          "itemId": "bronze_bar",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "bronze_frame",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "bronze_frame"
+    },
+    "bronze_gear_set": {
+      "machineId": "workshop",
+      "label": "Machine Bronze Gear Set",
+      "inputs": [
+        {
+          "itemId": "bronze_bar",
+          "quantity": 3,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "bronze_gear_set",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "bronze_gear_set"
+    },
+    "carbon_composite_panel": {
+      "machineId": "workshop",
+      "label": "Laminate Carbon Composite Panel",
+      "inputs": [
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.2,
+          "unit": "m3"
+        },
+        {
+          "itemId": "aluminium_bar",
+          "quantity": 2,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "carbon_composite_panel",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "carbon_composite_panel"
+    },
+    "carbon_fuel_cell": {
+      "machineId": "workshop",
+      "label": "Assemble Carbon Fuel Cell",
+      "inputs": [
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.1,
+          "unit": "m3"
+        },
+        {
+          "itemId": "aluminium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "carbon_fuel_cell",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "carbon_fuel_cell"
+    },
+    "ceramic_brick": {
+      "machineId": "workshop",
+      "label": "Fire Ceramic Brick",
+      "inputs": [
+        {
+          "itemId": "silicon_ingot",
+          "quantity": 2,
+          "unit": "item"
+        },
+        {
+          "itemId": "aluminium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "ceramic_brick",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "ceramic_brick"
+    },
+    "copper_bar": {
+      "machineId": "foundry",
+      "label": "Cast Copper Bar",
+      "inputs": [
+        {
+          "itemId": "molten_copper",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "copper_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "copper_bar"
+    },
+    "copper_coil": {
+      "machineId": "workshop",
+      "label": "Wind Copper Coil",
+      "inputs": [
+        {
+          "itemId": "electrical_wire",
+          "quantity": 30,
+          "unit": "item"
+        },
+        {
+          "itemId": "steel_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "copper_coil",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "copper_coil"
+    },
+    "du_penetrator_shell": {
+      "machineId": "fab",
+      "label": "Assemble Depleted Uranium Piercing Shell",
+      "inputs": [
+        {
+          "itemId": "shell_casing",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "propellant_charge",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "uranium_penetrator",
+          "quantity": 100,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "du_penetrator_shell",
+          "quantity": 50,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "du_penetrator_shell"
+    },
+    "electrical_wire": {
+      "machineId": "workshop",
+      "label": "Draw Electrical Wire",
+      "inputs": [
+        {
+          "itemId": "copper_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "electrical_wire",
+          "quantity": 10,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "electrical_wire"
+    },
+    "explosive_compound": {
+      "machineId": "fab",
+      "label": "Mix Explosive Compound",
+      "inputs": [
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.08,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_aluminium",
+          "quantity": 0.02,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "explosive_compound",
+          "quantity": 10,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "explosive_compound"
+    },
+    "fissile_charge": {
+      "machineId": "fab",
+      "label": "Mix Fissile Charge",
+      "inputs": [
+        {
+          "itemId": "uranium_bar",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "explosive_compound",
+          "quantity": 10,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "fissile_charge",
+          "quantity": 10,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "fissile_charge"
+    },
+    "fissile_shell": {
+      "machineId": "fab",
+      "label": "Assemble Fissile Shell",
+      "inputs": [
+        {
+          "itemId": "titanium_casing",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "propellant_charge",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "fissile_charge",
+          "quantity": 20,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "fissile_shell",
+          "quantity": 50,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "fissile_shell"
+    },
+    "gear_set": {
+      "machineId": "workshop",
+      "label": "Machine Gear Set",
+      "inputs": [
+        {
+          "itemId": "steel_bar",
+          "quantity": 3,
+          "unit": "item"
+        },
+        {
+          "itemId": "iron_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "gear_set",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "gear_set"
+    },
+    "glass_pane": {
+      "machineId": "workshop",
+      "label": "Fuse Glass Pane",
+      "inputs": [
+        {
+          "itemId": "silicon_ingot",
+          "quantity": 3,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "glass_pane",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "glass_pane"
+    },
+    "gold_bar": {
+      "machineId": "foundry",
+      "label": "Cast Gold Bar",
+      "inputs": [
+        {
+          "itemId": "molten_gold",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "gold_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "gold_bar"
+    },
+    "gold_contact_array": {
+      "machineId": "fab",
+      "label": "Assemble Gold Contact Array",
+      "inputs": [
+        {
+          "itemId": "gold_bar",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "pcb",
+          "quantity": 4,
+          "unit": "item"
+        },
+        {
+          "itemId": "silver_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "gold_contact_array",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "gold_contact_array"
+    },
+    "gold_hull_panel": {
+      "machineId": "fab",
+      "label": "Assemble Gold-Plated Hull Panel",
+      "inputs": [
+        {
+          "itemId": "gold_bar",
+          "quantity": 2,
+          "unit": "item"
+        },
+        {
+          "itemId": "aluminium_panel",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "gold_hull_panel",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "gold_hull_panel"
+    },
+    "guided_shell": {
+      "machineId": "fab",
+      "label": "Assemble Guided Shell",
+      "inputs": [
+        {
+          "itemId": "shell_casing",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "propellant_charge",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "pcb",
+          "quantity": 10,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "guided_shell",
+          "quantity": 50,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "guided_shell"
+    },
+    "he_shell": {
+      "machineId": "fab",
+      "label": "Assemble High Explosive Shell",
+      "inputs": [
+        {
+          "itemId": "shell_casing",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "propellant_charge",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "explosive_compound",
+          "quantity": 40,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "he_shell",
+          "quantity": 50,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "he_shell"
+    },
+    "iron_bar": {
+      "machineId": "foundry",
+      "label": "Cast Iron Bar",
+      "inputs": [
+        {
+          "itemId": "molten_iron",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "iron_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "iron_bar"
+    },
+    "iron_frame": {
+      "machineId": "workshop",
+      "label": "Weld Iron Frame",
+      "inputs": [
+        {
+          "itemId": "iron_bar",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "iron_frame",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "iron_frame"
+    },
+    "pcb": {
+      "machineId": "fab",
+      "label": "Print PCB",
+      "inputs": [
+        {
+          "itemId": "silicon_ingot",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "tin_bar",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "electrical_wire",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "pcb",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "pcb"
+    },
+    "propellant_charge": {
+      "machineId": "fab",
+      "label": "Mix Propellant Charge",
+      "inputs": [
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.05,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_aluminium",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "propellant_charge",
+          "quantity": 25,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "propellant_charge"
+    },
+    "reactor_shielding_block": {
+      "machineId": "workshop",
+      "label": "Assemble Reactor Shielding Block",
+      "inputs": [
+        {
+          "itemId": "uranium_bar",
+          "quantity": 2,
+          "unit": "item"
+        },
+        {
+          "itemId": "titanium_frame",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "reactor_shielding_block",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "reactor_shielding_block"
+    },
+    "refine_argentar": {
+      "machineId": "refinery",
+      "label": "Refine Argentar",
+      "inputs": [
+        {
+          "itemId": "argentar",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_silver",
+          "quantity": 0.004,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_copper",
+          "quantity": 0.004,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_tin",
+          "quantity": 0.002,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_silver"
+    },
+    "refine_aurite": {
+      "machineId": "refinery",
+      "label": "Refine Aurite",
+      "inputs": [
+        {
+          "itemId": "aurite",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_gold",
+          "quantity": 0.0024,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_copper",
+          "quantity": 0.005,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_silver",
+          "quantity": 0.0026,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_gold"
+    },
+    "refine_bauxite": {
+      "machineId": "refinery",
+      "label": "Refine Bauxite",
+      "inputs": [
+        {
+          "itemId": "bauxite",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_aluminium",
+          "quantity": 0.009,
+          "unit": "m3"
+        },
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.001,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_aluminium"
+    },
+    "refine_cassitar": {
+      "machineId": "refinery",
+      "label": "Refine Cassitar",
+      "inputs": [
+        {
+          "itemId": "cassitar",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_tin",
+          "quantity": 0.007,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_aluminium",
+          "quantity": 0.003,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_tin"
+    },
+    "refine_chalcor": {
+      "machineId": "refinery",
+      "label": "Refine Chalcor",
+      "inputs": [
+        {
+          "itemId": "chalcor",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_copper",
+          "quantity": 0.007,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_iron",
+          "quantity": 0.003,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_copper"
+    },
+    "refine_cindrite": {
+      "machineId": "refinery",
+      "label": "Refine Cindrite",
+      "inputs": [
+        {
+          "itemId": "cindrite",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.009,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_aluminium",
+          "quantity": 0.001,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "carbon_slurry"
+    },
+    "refine_ferrolite": {
+      "machineId": "refinery",
+      "label": "Refine Ferrolite",
+      "inputs": [
+        {
+          "itemId": "ferrolite",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_iron",
+          "quantity": 0.0085,
+          "unit": "m3"
+        },
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.0015,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_iron"
+    },
+    "refine_ilmenar": {
+      "machineId": "refinery",
+      "label": "Refine Ilmenar",
+      "inputs": [
+        {
+          "itemId": "ilmenar",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_titanium",
+          "quantity": 0.005,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_silicon",
+          "quantity": 0.003,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_iron",
+          "quantity": 0.002,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_titanium"
+    },
+    "refine_silexite": {
+      "machineId": "refinery",
+      "label": "Refine Silexite",
+      "inputs": [
+        {
+          "itemId": "silexite",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_silicon",
+          "quantity": 0.007,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_tin",
+          "quantity": 0.003,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_silicon"
+    },
+    "refine_uranar": {
+      "machineId": "refinery",
+      "label": "Refine Uranar",
+      "inputs": [
+        {
+          "itemId": "uranar",
+          "quantity": 0.01,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "molten_uranium",
+          "quantity": 0.0024,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_silicon",
+          "quantity": 0.0048,
+          "unit": "m3"
+        },
+        {
+          "itemId": "molten_titanium",
+          "quantity": 0.0028,
+          "unit": "m3"
+        }
+      ],
+      "stopAtItemId": "molten_uranium"
+    },
+    "screw_crate": {
+      "machineId": "workshop",
+      "label": "Press Screw Crate",
+      "inputs": [
+        {
+          "itemId": "steel_bar",
+          "quantity": 2,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "screw_crate",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "screw_crate"
+    },
+    "shell_casing": {
+      "machineId": "workshop",
+      "label": "Press Shell Casing",
+      "inputs": [
+        {
+          "itemId": "steel_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "shell_casing",
+          "quantity": 25,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "shell_casing"
+    },
+    "silicon_ingot": {
+      "machineId": "foundry",
+      "label": "Cast Silicon Ingot",
+      "inputs": [
+        {
+          "itemId": "molten_silicon",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "silicon_ingot",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "silicon_ingot"
+    },
+    "silver_bar": {
+      "machineId": "foundry",
+      "label": "Cast Silver Bar",
+      "inputs": [
+        {
+          "itemId": "molten_silver",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "silver_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "silver_bar"
+    },
+    "silver_conductor_cable": {
+      "machineId": "fab",
+      "label": "Braid Silver Conductor Cable",
+      "inputs": [
+        {
+          "itemId": "silver_bar",
+          "quantity": 2,
+          "unit": "item"
+        },
+        {
+          "itemId": "electrical_wire",
+          "quantity": 20,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "silver_conductor_cable",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "silver_conductor_cable"
+    },
+    "silvered_mirror": {
+      "machineId": "fab",
+      "label": "Coat Silvered Mirror",
+      "inputs": [
+        {
+          "itemId": "glass_pane",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "silver_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "silvered_mirror",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "silvered_mirror"
+    },
+    "steel_bar": {
+      "machineId": "foundry",
+      "label": "Cast Steel Bar",
+      "inputs": [
+        {
+          "itemId": "molten_iron",
+          "quantity": 0.0425,
+          "unit": "m3"
+        },
+        {
+          "itemId": "carbon_slurry",
+          "quantity": 0.0075,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "steel_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "steel_bar"
+    },
+    "steel_frame": {
+      "machineId": "workshop",
+      "label": "Weld Steel Frame",
+      "inputs": [
+        {
+          "itemId": "steel_bar",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "steel_frame",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "steel_frame"
+    },
+    "steel_girder": {
+      "machineId": "workshop",
+      "label": "Weld Steel Girder",
+      "inputs": [
+        {
+          "itemId": "steel_bar",
+          "quantity": 6,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "steel_girder",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "steel_girder"
+    },
+    "tin_bar": {
+      "machineId": "foundry",
+      "label": "Cast Tin Bar",
+      "inputs": [
+        {
+          "itemId": "molten_tin",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "tin_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "tin_bar"
+    },
+    "titanium_ap_shell": {
+      "machineId": "fab",
+      "label": "Assemble Titanium Armor Piercing Shell",
+      "inputs": [
+        {
+          "itemId": "titanium_casing",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "propellant_charge",
+          "quantity": 100,
+          "unit": "item"
+        },
+        {
+          "itemId": "explosive_compound",
+          "quantity": 20,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "titanium_ap_shell",
+          "quantity": 50,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "titanium_ap_shell"
+    },
+    "titanium_bar": {
+      "machineId": "foundry",
+      "label": "Cast Titanium Bar",
+      "inputs": [
+        {
+          "itemId": "molten_titanium",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "titanium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "titanium_bar"
+    },
+    "titanium_casing": {
+      "machineId": "workshop",
+      "label": "Press Titanium Casing",
+      "inputs": [
+        {
+          "itemId": "titanium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "titanium_casing",
+          "quantity": 25,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "titanium_casing"
+    },
+    "titanium_frame": {
+      "machineId": "workshop",
+      "label": "Weld Titanium Frame",
+      "inputs": [
+        {
+          "itemId": "titanium_bar",
+          "quantity": 4,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "titanium_frame",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "titanium_frame"
+    },
+    "titanium_plate": {
+      "machineId": "workshop",
+      "label": "Press Titanium Plate",
+      "inputs": [
+        {
+          "itemId": "titanium_bar",
+          "quantity": 3,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "titanium_plate",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "titanium_plate"
+    },
+    "titanium_turbine_blade": {
+      "machineId": "workshop",
+      "label": "Forge Titanium Turbine Blade",
+      "inputs": [
+        {
+          "itemId": "titanium_bar",
+          "quantity": 2,
+          "unit": "item"
+        },
+        {
+          "itemId": "steel_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "titanium_turbine_blade",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "titanium_turbine_blade"
+    },
+    "uranium_bar": {
+      "machineId": "foundry",
+      "label": "Cast Uranium Bar",
+      "inputs": [
+        {
+          "itemId": "molten_uranium",
+          "quantity": 0.05,
+          "unit": "m3"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "uranium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "uranium_bar"
+    },
+    "uranium_fuel_rod": {
+      "machineId": "workshop",
+      "label": "Assemble Uranium Fuel Rod",
+      "inputs": [
+        {
+          "itemId": "uranium_bar",
+          "quantity": 1,
+          "unit": "item"
+        },
+        {
+          "itemId": "titanium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "uranium_fuel_rod",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "uranium_fuel_rod"
+    },
+    "uranium_penetrator": {
+      "machineId": "workshop",
+      "label": "Machine Uranium Penetrator",
+      "inputs": [
+        {
+          "itemId": "uranium_bar",
+          "quantity": 1,
+          "unit": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "uranium_penetrator",
+          "quantity": 50,
+          "unit": "item"
+        }
+      ],
+      "stopAtItemId": "uranium_penetrator"
+    }
+  }
+}
