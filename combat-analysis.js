@@ -12,6 +12,7 @@
   const MAX_ROUNDS = 1500;
   const VERIFY_RUNS = 10000;
   const PROBE_RUNS = 1200;
+  const PUSH_WIN_RATE = 20;
   const shells = Object.freeze({
     standard: { name: 'Standard shells', damage: 0, accuracy: 1, piercing: false },
     he_shell: { name: 'High Explosive Shell', damage: .25, accuracy: 1, piercing: false },
@@ -25,6 +26,9 @@
   const sleep = () => new Promise(resolve => setTimeout(resolve, 0));
   let busy = false, panel;
   let combatSession;
+  let minimumWinRate = 99.5;
+  let pushMode = false;
+  let upgradeAdvice;
 
   function number(value, label, min = 0) {
     if (value == null || value === '' || !Number.isFinite(Number(value)) || Number(value) < min) {
@@ -213,13 +217,13 @@
     return { id, wins, runs, rate: 100 * wins / runs, rounds: rounds / runs };
   }
 
-  async function scan(p, target, progress, signal) {
+  async function scan(p, target, progress, signal, screening = false) {
     // First find a bracket around the current enemy, then binary search.
     const cache = new Map();
     async function probe(id) {
       if (!cache.has(id)) {
         progress(`Scanning enemy #${fmt(id)}…`);
-        cache.set(id, await batch(p, id, PROBE_RUNS, 987654321, signal));
+        cache.set(id, await batch(p, id, screening ? 256 : PROBE_RUNS, 987654321, signal));
       }
       return cache.get(id);
     }
@@ -246,6 +250,7 @@
       if (pass(await probe(mid))) lo = mid;
       else hi = mid;
     }
+    if (screening) return lo ? [await probe(lo)] : [];
     const verified = new Map();
     async function verify(id) {
       if (!verified.has(id)) {
@@ -455,19 +460,62 @@
     })).sort((a, b) => b.xpPerHour - a.xpPerHour || b.rate - a.rate || a.id - b.id);
   }
 
+  async function readUpgradeSnapshot() {
+    const token = localStorage.getItem('auth.token');
+    const [me, rates, combat] = await Promise.all([gameGet('player'), gameGet('rates'), gameGet('combat')]);
+    if (token !== localStorage.getItem('auth.token')) throw new Error('Game session changed.');
+    const player = playerStats(me);
+    const fields = [
+      ['damage', player.avgDamage], ['accuracy', player.accuracy], ['armor', player.armor],
+      ['evasion', player.evasion], ['hitpoints', player.maxHp], ['critical-hit-chance', player.critFrac * 1000],
+      ['critical-hit-damage', player.critDmgMult], ['multi-hit-chance', player.multiFrac * 1000]
+    ];
+    for (const [name, expected] of fields) {
+      const total = combat?.Stats?.find(stat => stat.Stat === name)?.Total;
+      if (!Number.isFinite(total) || Math.abs(total - expected) > Math.max(.01, expected * 1e-8)) {
+        throw new Error('Combat stats changed during the read.');
+      }
+    }
+    return { player, combat, rate: rewardMultiplier(rates, 'experience', true), at: Date.now(),
+      balances: { credits: me.Credits, 'space debris': me.SpaceDebris },
+      creditPricing: {
+        levels: { 'base damage': me.BaseDamagePurchases ?? 0, 'base armor': me.BaseArmorPurchases ?? 0 }
+      },
+      debrisPricing: {
+        plant: me.PlanetSpaceDebrisUpgrades,
+        levels: {
+          'critical hit chance': me.CriticalHitChance,
+          'critical hit damage': me.CriticalHitDamage,
+          'multi-hit chance': me.MultiHitChanceBoost,
+          'max hitpoints': me.MaxHitpointsBoost,
+          'accuracy boost': me.AccuracyBoost,
+          'evasion boost': me.EvasionBoost,
+          'weapons mastery boost': me.WeaponsMasteryBoost,
+          'armor mastery boost': me.ArmorMasteryBoost
+        }
+      } };
+  }
+
+  function highestPassing(rows, threshold) {
+    return rows.reduce((highest, row) =>
+      row.rate >= threshold && (!highest || row.id > highest.id) ? row : highest, null);
+  }
+
   function renderCandidates(body, candidates, currentId, threshold) {
     const best = candidates.find(candidate => candidate.rate >= threshold);
+    const pushTarget = threshold === PUSH_WIN_RATE ? highestPassing(candidates, threshold) : null;
     body.replaceChildren();
     for (const candidate of candidates) {
       const row = body.insertRow();
       const enemy = document.createElement('th');
       enemy.scope = 'row';
       const labels = [];
-      if (candidate === best) labels.push('Recommended');
+      if (candidate === pushTarget) labels.push('Push target');
+      if (candidate === best && candidate !== pushTarget) labels.push(pushTarget ? 'XP/hour pick' : 'Recommended');
       if (candidate.id === currentId) labels.push('Current');
       enemy.textContent = '#' + fmt(candidate.id) + (labels.length ? ' · ' + labels.join(' · ') : '');
       row.append(enemy);
-      if (candidate === best) row.classList.add('nca-recommended');
+      if (candidate === (pushTarget ?? best)) row.classList.add('nca-recommended');
       const win = row.insertCell();
       win.textContent = pct(candidate.rate);
       if (candidate.rate < threshold) {
@@ -489,6 +537,7 @@
         <div class="nca-control">
           <label for="nca-minimum">Min. win rate</label>
           <select id="nca-minimum" class="nca-threshold">
+            <option value="${PUSH_WIN_RATE}">20% · Leaderboard push</option>
             <option value="95">95%</option><option value="99">99%</option>
             <option value="99.5" selected>99.5%</option><option value="99.9">99.9%</option>
             <option value="100">100% simulated</option>
@@ -510,6 +559,12 @@
       <p class="nca-note" hidden></p>
       <p class="nca-status" role="status">Analyze your current enemy and nearby candidates.</p>`;
     const threshold = panel.querySelector('.nca-threshold');
+    threshold.value = String(pushMode ? PUSH_WIN_RATE : minimumWinRate);
+    threshold.addEventListener('change', () => {
+      const selected = Number(threshold.value);
+      pushMode = selected === PUSH_WIN_RATE;
+      if (!pushMode) minimumWinRate = selected;
+    });
     const ammo = panel.querySelector('.nca-ammo');
     for (const [key, shell] of Object.entries(shells)) ammo.add(new Option(shell.name, key));
     const comparison = panel.querySelector('.nca-comparison');
@@ -563,10 +618,9 @@
           notes.push('Enemy stats above #3,000 are extrapolated');
         }
         if (changed) {
-          const cutoff = rows => rows.filter(row => row.rate >= minimum)
-            .reduce((highest, row) => !highest || row.id > highest.id ? row : highest, null);
           comparison.textContent = `${shells[player.shell].name} → ${shells[selectedShell].name}. ` +
-            compareCutoffs(cutoff(rankCandidates(baseline, projectedRate)), cutoff(candidates));
+            compareCutoffs(highestPassing(rankCandidates(baseline, projectedRate), minimum),
+              highestPassing(candidates, minimum));
           comparison.hidden = false;
         }
         note.textContent = notes.join(' · ');
@@ -595,9 +649,21 @@
       if (panel.previousElementSibling !== anchor) anchor.after(panel);
     }
     updateAnomalyPopovers();
+    upgradeAdvice?.reconcile();
   }
 
   if (typeof document === 'undefined') return;
+  if (typeof createUpgradeAdvice === 'function') {
+    upgradeAdvice = createUpgradeAdvice({
+      readSnapshot: readUpgradeSnapshot,
+      getThreshold: () => minimumWinRate,
+      simulate: async (player, rate, threshold, signal, screening = false) => {
+        const rows = rankCandidates(await scan(player, threshold, () => {}, signal, screening), rate);
+        const best = rows.find(row => row.rate >= threshold);
+        return best && { ...best, cutoffId: highestPassing(rows, threshold).id };
+      }
+    });
+  }
   let pending = false;
   const observer = new MutationObserver(() => {
     if (pending) return;
@@ -616,6 +682,7 @@
       combatSession.abort();
       combatSession = undefined;
       observer.disconnect();
+      upgradeAdvice?.clear();
       panel?.remove();
       panel = null;
       rewardCache = null;
@@ -633,8 +700,12 @@
     if (!settingChanged) applySetting(settings.combatAnalysisEnabled !== false);
   }).catch(() => {});
 
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && combatSession) upgradeAdvice?.reconcile();
+  });
   window.addEventListener('storage', event => {
-    if (event.key !== 'auth.token' && event.key !== null) return;
+    if (event.key !== 'auth.token' && event.key !== 'nww-device-id' && event.key !== null) return;
+    upgradeAdvice?.clear();
     rewardCache = null;
     rewardAttempt = 0;
     panel?.remove();

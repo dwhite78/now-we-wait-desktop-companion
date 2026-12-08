@@ -84,3 +84,136 @@
 .nca-anomaly-value .nca-anomaly-mult {
   text-align: end;
 }
+
+.nca-upgrade-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  box-sizing: border-box;
+  inline-size: var(--nca-preview-width, 100%);
+  max-inline-size: 100%;
+  margin-block: .5rem 1rem;
+  margin-inline-start: var(--nca-preview-offset, 0px);
+  padding: .75rem;
+  font-family: var(--nca-font-family, inherit);
+  font-size: var(--nca-text-size, inherit);
+  line-height: var(--nca-text-line-height, inherit);
+  border: 1px solid rgb(148 163 184 / 35%);
+  border-radius: .5rem;
+}
+
+.nca-upgrade-bar p {
+  flex-basis: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.nca-upgrade-result {
+  margin: 0 .75rem .75rem;
+  padding: .5rem .75rem;
+  border-inline-start: .2rem solid rgb(148 163 184 / 45%);
+  font-size: .9em;
+}
+
+.nca-upgrade-best {
+  border-inline-start-color: #4ade80;
+  background: rgb(74 222 128 / 12%);
+}
+
+.nca-upgrade-bar {
+  background: #101c27;
+  border-inline-start: .2rem solid #22d3ee;
+}
+
+.nca-upgrade-bar > strong {
+  color: #a5f3fc;
+  font-size: var(--nca-title-size, inherit);
+  line-height: var(--nca-title-line-height, inherit);
+}
+
+.nca-upgrade-bar button {
+  font: inherit;
+}
+
+.nca-upgrade-bar .nca-upgrade-metric {
+  color: #6ee7b7;
+}
+
+.nca-upgrade-bar .nca-upgrade-shortfall {
+  color: #fda4af;
+  text-shadow: 0 0 .65em rgb(248 113 113 / 85%);
+}
+
+.nca-upgrade-bar .nca-upgrade-preview {
+  color: #d7f7ff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nca-upgrade-choice {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: .5rem;
+  margin-inline: .75rem;
+  cursor: pointer;
+}
+
+.nca-upgrade-choice input {
+  accent-color: #22d3ee;
+}
+
+.p-card.nca-upgrade-bundle-card {
+  outline: 1px solid #34d399;
+  outline-offset: -1px;
+  box-shadow: 0 0 .95rem rgb(52 211 153 / 45%) !important;
+}
+
+.nca-upgrade-bundle-mark,
+.nca-upgrade-bar .nca-upgrade-recommendation {
+  color: #6ee7b7;
+  font-weight: 650;
+}
+
+.nca-upgrade-bundle-mark {
+  margin: 0 .75rem .75rem;
+}
+
+.nca-close-allocations {
+  flex-basis: 100%;
+  min-inline-size: 0;
+}
+
+.nca-close-allocations summary {
+  color: #a5f3fc;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.nca-close-allocations summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .2rem;
+}
+
+.nca-close-table {
+  margin-block-start: .5rem;
+  overflow: auto;
+}
+
+.nca-close-table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.nca-close-table :is(th, td) {
+  padding: .4rem .5rem;
+  text-align: start;
+  border-block-end: 1px solid rgb(148 163 184 / 30%);
+}
+
+.nca-close-table td {
+  white-space: nowrap;
+}
